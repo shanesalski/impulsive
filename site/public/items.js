@@ -37,6 +37,7 @@ if(!preview)fetch('/api/items').then(r=>r.ok?r.json():[]).then(live=>{
   if(live.some(r=>r.kind==='local'))items.splice(items.findIndex(x=>x.id==='fb-1'),1);
   draw()}).catch(()=>{});
 const req=document.getElementById('req');
+if(req){const k=new URLSearchParams(location.search).get('kind'),r=[...req.querySelectorAll('[name=kind]')].find(r=>r.value===k);if(r)r.checked=true}
 if(req)req.onsubmit=async e=>{e.preventDefault();const b=req.querySelector('button'),say=document.getElementById('sent');
   if(preview){say.textContent='This is a preview, so nothing was sent.';return}
   b.disabled=true;say.textContent='Sending…';

@@ -1,3 +1,4 @@
+import { PRINT, printPrice } from './pricing.js';
 import { sortRequests } from './requests.js';
 import { credit, keep, LICENSES } from './selling.js';
 // Orders, print queue, stock and money. Every change that belongs together goes in one DB.batch, which D1 runs as one transaction.
@@ -99,10 +100,10 @@ export async function moveJob(db, jobId, b) {
 
 export async function overview(db) {
   const month = now().slice(0, 7);
-  const [notes, jobs, items, filament, orders, money, lessons, requests, lines, channels, recipe] = (await db.batch([
+  const [notes, jobs, items, filament, orders, money, lessons, requests, lines, channels, recipe, recipes] = (await db.batch([
     db.prepare(`SELECT key, kind, text, at FROM notes WHERE status = 'open' ORDER BY kind = 'problem' DESC, at DESC LIMIT 50`),
     db.prepare(`SELECT j.id, j.qty, j.status, j.created_at, i.name, i.print_notes, i.designer, o.label FROM print_jobs j JOIN items i ON i.id = j.item_id LEFT JOIN orders o ON o.id = j.order_id WHERE j.status IN ('queued','printing') ORDER BY j.status = 'printing' DESC, j.order_id IS NULL, j.created_at`),
-    db.prepare(`SELECT id, kind, name, price_cents, stock, status, url, design, designer, design_url, license, changes FROM items ORDER BY kind, name`),
+    db.prepare(`SELECT id, kind, name, price_cents, minutes, stock, status, url, design, designer, design_url, license, changes FROM items ORDER BY kind, name`),
     db.prepare(`SELECT * FROM filament ORDER BY color`),
     db.prepare(`SELECT o.id, o.label, o.source, o.total_cents, o.created_at, (SELECT COUNT(*) FROM print_jobs j WHERE j.order_id = o.id AND j.status IN ('queued','printing')) AS waiting FROM orders o WHERE status = 'open' ORDER BY created_at LIMIT 100`),
     db.prepare(`SELECT kind, SUM(cents) AS cents FROM ledger WHERE at >= ? GROUP BY kind`).bind(month),
@@ -110,9 +111,14 @@ export async function overview(db) {
     db.prepare(`SELECT id, at, kind, due, what, link, name, email FROM requests WHERE status = 'new' ORDER BY at LIMIT 100`),
     db.prepare(`SELECT l.order_id, l.qty, i.name, i.design, i.designer, i.design_url, i.license, i.changes, i.steps FROM order_lines l JOIN orders o ON o.id = l.order_id JOIN items i ON i.id = l.item_id WHERE o.status = 'open'`),
     db.prepare(`SELECT * FROM channels ORDER BY id = 'site' DESC, id`),
-    db.prepare(`SELECT r.item_id, SUM(r.grams * COALESCE(f.cents_per_kg, 0) / 1000) AS cents, SUM(f.cents_per_kg IS NULL) AS unknown FROM recipe r LEFT JOIN filament f USING (color) GROUP BY r.item_id`)])).map(r => r.results);
+    db.prepare(`SELECT r.item_id, SUM(r.grams * COALESCE(f.cents_per_kg, 0) / 1000) AS cents, SUM(f.cents_per_kg IS NULL) AS unknown FROM recipe r LEFT JOIN filament f USING (color) GROUP BY r.item_id`),
+    db.prepare(`SELECT item_id, color, grams FROM recipe`)])).map(r => r.results);
   const plastic = new Map(recipe.map(r => [r.item_id, r]));
   for (const i of items) if (i.kind === 'print' && i.price_cents) { const p = plastic.get(i.id); i.keep = channels.map(c => keep(c, i.price_cents, Math.round(p?.cents ?? 0))); i.plastic_known = !!p && !p.unknown }
+  const spool = new Map(filament.map(f => [f.color, f.cents_per_kg])), post = channels.find(c => c.id === 'site')?.charge_cents ?? 0;
+  for (const i of items) { const need = recipes.filter(r => r.item_id === i.id); if (i.kind !== 'print' || !need.length || !i.minutes) continue;
+    const grams = need.reduce((s, r) => s + r.grams, 0), dollars = need.reduce((s, r) => s + r.grams * (spool.get(r.color) ?? PRINT.centsPerKg), 0);
+    i.suggest_cents = printPrice({ grams, minutes: i.minutes, centsPerKg: dollars / grams, shipping: post }).cents }
   for (const o of orders) o.lines = lines.filter(l => l.order_id === o.id).map(l => ({ ...l, credit: credit(l), license_url: LICENSES[l.license] ?? null }));
   return { month, notes, jobs, items, filament, orders, money, lessons, requests: sortRequests(requests), channels, licenses: Object.keys(LICENSES) };
 }

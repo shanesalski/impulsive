@@ -3,6 +3,7 @@ import { checkout, forSale, paidOrder, ready, stripeHook } from './stripe.js';
 import { appSale, channel, MAY_SELL, setChannel, setDesign, ship } from './selling.js';
 import { addRequest, moveRequest } from './requests.js';
 import { dismiss, runManager } from './manager.js';
+import { printPrice, servicePrice } from './pricing.js';
 const enc = new TextEncoder();
 async function same(a, b) { const [x, y] = await Promise.all([a, b].map(s => crypto.subtle.digest('SHA-256', enc.encode(s)))); return crypto.subtle.timingSafeEqual(x, y) }
 const int = (v, what) => { const n = Number(v); if (!Number.isSafeInteger(n) || n < 1) throw new Bad(`${what} must be a whole number above 0.`); return n };
@@ -96,6 +97,10 @@ async function route(req, env, ctx) {
     if (p === '/admin/design') return Response.json(await setDesign(db, b));
     if (p === '/admin/channel') return Response.json(await setChannel(db, b));
     if (p === '/admin/request') return Response.json(await moveRequest(db, String(b.id), b.action));
+    if (p === '/admin/price') { // Works out a suggested price. Saves nothing.
+      try { return Response.json(b.type === 'print' ? printPrice({ grams: b.grams, minutes: b.minutes, handsOnMin: b.hands_on || undefined, shipping: (await channel(db, 'site')).charge_cents }) : servicePrice({ kind: b.kind, hours: b.hours, rush: b.rush === 'yes', worth: b.cents ?? 0 })) }
+      catch (e) { if (e instanceof RangeError) throw new Bad(e.message); throw e }
+    }
     if (p === '/admin/dismiss') { await dismiss(db, String(b.key)); return Response.json({ ok: true }) }
     if (p === '/admin/check') return Response.json(await runManager(db));
   }
