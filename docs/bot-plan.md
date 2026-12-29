@@ -25,7 +25,7 @@ Dec 29, 2026. A plan, not built yet. The bot's own files will live in a private 
 |---|---|
 | [Hermes Agent](https://hermes-agent.nousresearch.com/docs/llms.txt) | **Picked.** Already used on the home PC. Separate agents ([profiles](https://hermesagent.com/docs/user-guide/profiles)) each get their own model, keys, memory, [skills](https://hermesagent.com/docs/user-guide/features/skills) and [schedule](https://hermesagent.com/docs/user-guide/features/cron). Schedules can run a script with no model and stay silent when there's nothing to report. Works with local models. |
 | [OpenClaw](https://agentic-ai.readthedocs.io/en/latest/AgentPlatforms/openclaw/) | **Skipped for now.** Hundreds of harmful skills were found in its public skill hub in 2026, and many exposed installs were reported. The useful part, the `SKILL.md` format, comes with Hermes anyway. |
-| [OpenBot by CopilotKit](https://github.com/CopilotKit/OpenBot) | **Maybe later**, only if the bot ever needs its own browser. It has an approvals queue and an audit trail. |
+| [OpenBot by CopilotKit](https://raw.githubusercontent.com/CopilotKit/OpenBot/HEAD/README.md) | **Maybe later**, only if the bot ever needs its own browser. It has an approvals queue and an audit trail. |
 | [Agent Skills standard](https://agentskills.io/home) | **Used** for every skill, so skills aren't tied to one tool. |
 | [ICM Architect](https://github.com/RinDig/icm-architect) | **Used** for the folder layout. |
 
