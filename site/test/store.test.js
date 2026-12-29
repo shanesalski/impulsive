@@ -109,3 +109,8 @@ test('the manager learns real print times, warns early, and goes quiet when dism
   await adm('dismiss', { key: n.key }); await adm('check', {}); ({ notes } = await adm('overview')); assert.ok(!notes.some(x => x.key === n.key));
 });
 test('the morning check runs on its schedule', async () => { assert.equal((await fetch(`${U}/__scheduled?cron=0+13+*+*+*`)).status, 200) });
+test('the back office suggests prices without saving them', async () => {
+  assert.ok((await adm('overview')).items.find(i => i.id === 'wheel').suggest_cents >= 800);
+  assert.equal((await adm('price', { type: 'service', kind: 'advice' })).cents, 6500);
+  assert.equal((await adm('price', { type: 'print', grams: -1, minutes: 5 })).s, 400);
+});

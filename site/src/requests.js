@@ -1,5 +1,6 @@
 // Design requests. Strangers write these, so the text is only ever stored and shown. Nothing here acts on it or replies.
 import { Bad, now } from './store.js';
+import { servicePrice } from './pricing.js';
 const KIND = { product: 'Product or part', prototype: 'Prototype', software: 'Tool or software', advice: 'Advice' };
 const DUE = { none: 'No rush', month: 'Wants it in about a month', soon: 'Wants it within two weeks' };
 const text = (v, what, min, max) => { const s = String(v ?? '').trim(); if (s.length < min || s.length > max) throw new Bad(`${what} is ${s.length < min ? 'missing or too short' : 'too long'}.`); return s };
@@ -27,7 +28,8 @@ export function sortRequests(rows) {
     if (physical && !q.link) ask.push('Do you have a sketch or a photo you can send?');
     if (q.kind === 'software') ask.push('What do you use to do this job today?');
     if (q.kind === 'advice') ask.push('What have you tried so far?');
-    return { ...q, label: KIND[q.kind], due: DUE[q.due], next: ask.length ? `Ask: ${ask.join(' ')}` : 'Has the basics. Ready for a plan and a price.',
+    const s = servicePrice({ kind: q.kind, rush: q.due === 'soon' });
+    return { ...q, suggest_cents: s.cents, suggest_note: `${s.hours} h${q.due === 'soon' ? ', rush' : ''}${s.plus ? `, plus ${s.plus}` : ''}`, label: KIND[q.kind], due: DUE[q.due], next: ask.length ? `Ask: ${ask.join(' ')}` : 'Has the basics. Ready for a plan and a price.',
       draft: `Hi ${q.name},\n\nThanks for sending this over. I read your request.\n\n${ask.length ? `Before I plan it out:\n${ask.map(x => `- ${x}`).join('\n')}\n\n` : ''}` };
   });
 }
