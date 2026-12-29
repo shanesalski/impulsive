@@ -16,11 +16,19 @@ class PriceCheck(unittest.TestCase):
         self.assertEqual(check(low["needed"], 28, 2)["answer"], "GO")
         self.assertEqual(check(low["needed"] - 0.02, 28, 2)["answer"], "RAISE THE PRICE")
 
-    def test_license(self):
-        for name in ("CC BY-NC", "cc-by-nc-nd", "Non-Commercial", "noncommercial"):
+    def test_license_bans_selling(self):
+        for name in ("CC BY-NC", "cc-by-nc-nd", "CC BY-NC4.0", "CC BY-NC-SA 4.0", "Non-Commercial",
+                     "noncommercial", "Personal use only", "All rights reserved", "Not for resale"):
             self.assertEqual(check(50, 10, 1, license_name=name)["answer"], "NO", name)
-        for name in ("CC BY 4.0", "CC0", "mine", "Encore"):
-            self.assertEqual(check(50, 10, 1, license_name=name)["answer"], "GO", name)
+
+    def test_license_allows_selling(self):
+        for name in ("mine", "CC0", "CC0 1.0", "CC BY 4.0", "CC-BY-SA-4.0", "MIT", "GPLv3", "Apache 2.0"):
+            r = check(50, 10, 1, license_name=name)
+            self.assertEqual((r["answer"], r["warnings"]), ("GO", []), name)
+
+    def test_unknown_license_warns(self):
+        for name in ("Standard Digital File License", "Encore", "", "mitten"):
+            self.assertTrue(check(50, 10, 1, license_name=name)["warnings"], name)
 
     def test_size(self):
         self.assertEqual(check(50, 10, 1, size=(300, 10, 10))["answer"], "NO")

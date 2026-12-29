@@ -16,10 +16,12 @@ Plastic, spare plastic for failed prints, power, printer wear, your time, packag
 
 It also says NO if:
 
-- the design's license bans selling
+- the license name you type bans selling, like `--license "CC BY-NC"`
 - the part is bigger than your printer and you have no plan to split it
 
-It warns you if standard PLA is going somewhere hot.
+It warns you if it doesn't know the license, or if standard PLA is going somewhere hot.
+
+It only reads the license name you type. It can't read the real license, so check that yourself. If you type nothing, it assumes the design is yours.
 
 ## Check these first
 

@@ -2,14 +2,23 @@
 """Work out what a 3D print really costs and whether the job is worth it."""
 import argparse
 import math
+import re
 
 PLASTIC_PER_KG = {"PLA": 20.0, "PETG": 24.0, "ABS": 28.0, "TPU": 30.0, "ASA": 32.0}
 
 
-def no_selling(license_name):
-    """True when a license name says non-commercial, like CC BY-NC."""
-    words = license_name.lower().replace("-", " ").replace("_", " ").split()
-    return "nc" in words or "noncommercial" in words or ("non" in words and "commercial" in words)
+NO_SELLING = re.compile(r"\bnc(?![a-z])|non ?commercial|not for (sale|resale|commercial)|"
+                        r"\bno (selling|sale|resale|commercial)|personal|private use|all rights reserved")
+OK_TO_SELL = re.compile(r"(mine|my own|public domain|cc ?0|(cc|creative commons) (by|attribution)( sa| nd)?|"
+                        r"mit|apache|bsd|a?gpl|lgpl)( ?v?[\d. ]+)?( license)?")
+
+
+def read_license(name):
+    """Return "no", "ok" or "unknown". It only reads the words, not the real license."""
+    text = " ".join(re.sub(r"[-_]", " ", name.lower()).split())
+    if NO_SELLING.search(text):
+        return "no"
+    return "ok" if OK_TO_SELL.fullmatch(text) else "unknown"
 
 
 def check(price, grams, hours, hands_on=5, plastic="PLA", plastic_per_kg=None, size=None,
@@ -40,8 +49,11 @@ def check(price, grams, hours, hands_on=5, plastic="PLA", plastic_per_kg=None, s
     needed = math.ceil((before_fees + fee_fixed + want) / (1 - fee_percent / 100) * 100 - 1e-9) / 100
 
     stops, warnings = [], []
-    if no_selling(license_name):
+    selling = read_license(license_name)
+    if selling == "no":
         stops.append(f"The license ({license_name}) does not allow selling.")
+    if selling == "unknown":
+        warnings.append(f"I don't know this license ({license_name}). Make sure it allows selling.")
     if size and not can_split and any(a > b for a, b in zip(sorted(size), sorted(bed))):
         stops.append("It is bigger than the printer. Split it, then add --can-split.")
     if hot and plastic == "PLA":
