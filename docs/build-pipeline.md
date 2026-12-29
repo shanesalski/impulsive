@@ -33,7 +33,8 @@ When the owner names the price in chat, a helper can set it for him: run the sam
 1. Commit on a new branch and open a draft pull request. Write what changed in plain words.
 2. Checks pass and a review is good: merge.
 3. Going live is the owner's step: he approves it (Slip Cockpit), then it's deployed from `site/` with `npx wrangler d1 migrations apply impulsive-store --remote` and `npx wrangler deploy`.
-4. Open the page on impulsive.tech and check the new card shows.
+4. A cloud helper without the owner's PC can deploy too: bundle with `npx wrangler deploy --dry-run --outdir dist`, then upload through Cloudflare's API (assets upload session, then the script with `keep_bindings: ["secret_text"]` so the keys stay). Done this way on Dec 29, 2026.
+5. Open the page on impulsive.tech and check the new card shows.
 
 ## Never in this repo
 
