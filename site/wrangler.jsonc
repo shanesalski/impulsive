@@ -1,0 +1,13 @@
+{
+  "name": "impulsive-store",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/admin/*", "/hooks/*", "/img/*"] },
+  // Replace database_id after `wrangler d1 create impulsive-store`.
+  "d1_databases": [{ "binding": "DB", "database_name": "impulsive-store", "database_id": "5ed61015-a6f1-4813-bb35-5c66e7d5d158", "migrations_dir": "migrations" }],
+  // 13:00 UTC every day: the store manager's morning check.
+  "triggers": { "crons": ["0 13 * * *"] },
+  "vars": { "FEE_PERCENT": "2.9", "FEE_FIXED_CENTS": "30" }
+  // Secrets, set with `wrangler secret put`: ADMIN_TOKEN (32+ characters), STRIPE_KEY, STRIPE_HOOK_SECRET, SHOPIFY_SECRET.
+  // Checkout stays off until STRIPE_KEY and STRIPE_HOOK_SECRET are set. Shipping prices are set in the back office.
+}
