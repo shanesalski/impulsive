@@ -26,6 +26,8 @@ All site code is in [`site/`](../site/).
 
 The back office (`/office.html`) suggests a price from the print time, plastic and the owner's rates. It never sets one. The owner types the price and taps **Set price**. Rates and notes are kept privately, not in this repo.
 
+When the owner names the price in chat, a helper can set it for him: run the same update the back office's Set price runs (`/admin/item` in `site/src/index.js`) on the `impulsive-store` D1 database through Cloudflare, keeping its designer and license check. Then open the item's page and its checkout page to confirm the price shows.
+
 ## 4. Save and publish
 
 1. Commit on a new branch and open a draft pull request. Write what changed in plain words.
