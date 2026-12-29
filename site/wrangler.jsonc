@@ -7,7 +7,8 @@
   "d1_databases": [{ "binding": "DB", "database_name": "impulsive-store", "database_id": "5ed61015-a6f1-4813-bb35-5c66e7d5d158", "migrations_dir": "migrations" }],
   // 13:00 UTC every day: the store manager's morning check.
   "triggers": { "crons": ["0 13 * * *"] },
-  "vars": { "FEE_PERCENT": "2.9", "FEE_FIXED_CENTS": "30" }
+  "vars": { "FEE_PERCENT": "2.9", "FEE_FIXED_CENTS": "30", "STRIPE_TAX": "off" }
+  // STRIPE_TAX: set to "on" only after Stripe Tax is set up in the Stripe account. Stripe then adds sales tax at checkout (0.5% Stripe fee per taxed order).
   // Secrets, set with `wrangler secret put`: ADMIN_TOKEN (32+ characters), STRIPE_KEY, STRIPE_HOOK_SECRET, SHOPIFY_SECRET.
   // Checkout stays off until STRIPE_KEY and STRIPE_HOOK_SECRET are set. Shipping prices are set in the back office.
 }
