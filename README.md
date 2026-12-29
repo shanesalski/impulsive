@@ -12,3 +12,5 @@ More at impulsive.tech.
 ## License
 
 The rules page is free to use under the [MIT license](LICENSE). The driving wheel has its own license, listed in its folder.
+
+Adding a new build: [docs/build-pipeline.md](docs/build-pipeline.md).
