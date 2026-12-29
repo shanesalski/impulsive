@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;display=swap"><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="w"><a class="logo" href="index.html">Impulsive Tech</a><nav aria-label="Main"><a href="3d-prints.html">3D prints</a><a href="software.html">Software</a><a href="local.html">Local</a><a href="shops.html">Shops</a><a href="what-i-do.html">Services</a><a href="request.html" class=ask>Request</a></nav></div></header>
 <main><div class="ask-page w"><div class="ph"><img id="img" alt="" hidden></div><div><h1 id="name">Checkout</h1><p id="text"></p>
-<dl class="bill"><div><dt>Item</dt><dd id="price">-</dd></div><div><dt>Shipping (US only)</dt><dd id="ship">-</dd></div><div class="sum"><dt>Total</dt><dd id="total">-</dd></div></dl>
+<dl class="bill"><div><dt>Item</dt><dd id="price">-</dd></div><div><dt>Shipping (US only)</dt><dd id="ship">-</dd></div><div class="sum"><dt id="totlabel">Total</dt><dd id="total">-</dd></div></dl><p class="sm mu" id="taxline" hidden>Sales tax, where it applies, is added on Stripe's page.</p>
 <p class="sm mu" id="wait"></p><button class="b" type="button" id="pay" disabled>Pay with Stripe</button><p class="sm mu">You pay on Stripe's secure page. This site never sees your card number.</p><p id="say" role="status"></p><p class="sm mu" id="credit"></p></div></div></main>
 <footer><div class="w"><span class="logo">Impulsive Tech</span><nav aria-label="Footer"><a href="3d-prints.html">3D prints</a><a href="software.html">Software</a><a href="local.html">Local</a><a href="shops.html">Shops</a><a href="what-i-do.html">Services</a><a href="request.html">Request</a></nav></div></footer>
 <script>
@@ -12,7 +12,7 @@ const link=(t,h)=>Object.assign(document.createElement('a'),{textContent:t,href:
 const id=new URLSearchParams(location.search).get('item');
 const show=d=>{document.title='Checkout: '+d.name;$('name').textContent=d.name;$('text').textContent=d.text;if(d.image){$('img').src=d.image;$('img').alt=d.name;$('img').hidden=false}
  $('price').textContent=d.price?usd(d.price):'Price soon';$('ship').textContent=d.shipping?usd(d.shipping):'Free';$('total').textContent=d.price?usd(d.price+d.shipping):'-';
- $('wait').textContent=d.in_stock?'In stock.':'Printed after you order.';
+ $('taxline').hidden=!d.tax;if(d.tax)$('totlabel').textContent='Total before tax';$('wait').textContent=d.in_stock?'In stock.':'Printed after you order.';
  if(d.designer)$('credit').replaceChildren('Design by ',link(d.designer,d.design_url),'. License: ',d.license_url?link(d.license,d.license_url):d.license,'. ',d.changes);
  $('pay').disabled=!d.open;if(!d.open)$('say').textContent='Payments are not switched on yet.';
  $('pay').onclick=async()=>{$('pay').disabled=true;$('say').textContent='Opening Stripe…';try{const r=await fetch('/api/checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({item:d.id,price:d.price,shipping:d.shipping})}),j=await r.json();if(!r.ok)throw Error(j.error);location.href=j.url}catch(e){$('say').textContent=e.message;$('pay').disabled=false}}};

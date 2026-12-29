@@ -6,6 +6,9 @@ const enc = new TextEncoder(), STORE = 'impulsive';
 
 /** Checkout stays off until the key and the webhook secret are set. The shipping price is in the channels table. */
 export const ready = env => !!(env.STRIPE_KEY && env.STRIPE_HOOK_SECRET);
+/** Sales tax is worked out by Stripe Tax, only once STRIPE_TAX is "on". Turn it on only after Stripe Tax is set up in the Stripe account
+ *  (origin address and the states where the store is registered). Stripe charges 0.5% of each order where it adds tax. */
+export const taxOn = env => env.STRIPE_TAX === 'on';
 
 async function live(db, item) {
   const [a, b] = await db.batch([
@@ -18,7 +21,7 @@ async function live(db, item) {
 /** What the payment page shows before the buyer goes to Stripe. */
 export async function forSale(db, env, item) {
   const { it, site } = await live(db, item);
-  return { id: it.id, name: it.name, text: it.text, price: it.price_cents, shipping: site.charge_cents, in_stock: it.stock > 0, image: it.image, designer: it.designer, design_url: it.design_url, license: it.license, license_url: LICENSES[it.license] ?? null, changes: it.changes, open: ready(env) };
+  return { id: it.id, name: it.name, text: it.text, price: it.price_cents, shipping: site.charge_cents, tax: taxOn(env), in_stock: it.stock > 0, image: it.image, designer: it.designer, design_url: it.design_url, license: it.license, license_url: LICENSES[it.license] ?? null, changes: it.changes, open: ready(env) };
 }
 
 async function ask(env, path, body) {
@@ -28,11 +31,8 @@ async function ask(env, path, body) {
   return r.ok ? s : null;
 }
 
-export async function checkout(db, env, origin, b) {
-  if (!ready(env)) throw new Bad('Checkout is not open yet.', 503);
-  const { it, site } = await live(db, b.item);
-  // The buyer sees both prices before paying. If either changed since, show the new ones first.
-  if (b.price !== it.price_cents || b.shipping !== site.charge_cents) throw new Bad('The price just changed. Reload the page to see the new one.', 409);
+/** The form sent to Stripe for one item. Prices are tax-exclusive: tax, when on, is added on top at Stripe's page. */
+export function sessionForm(it, site, origin, env) {
   const f = new URLSearchParams({
     mode: 'payment', success_url: `${origin}/thanks.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${origin}/checkout.html?item=${it.id}`,
     'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'usd', 'line_items[0][price_data][unit_amount]': it.price_cents, 'line_items[0][price_data][product_data][name]': it.name,
@@ -43,6 +43,20 @@ export async function checkout(db, env, origin, b) {
   });
   if (credit(it)) f.set('line_items[0][price_data][product_data][description]', credit(it));
   if (it.image && origin.startsWith('https:')) f.set('line_items[0][price_data][product_data][images][0]', `${origin}/${it.image}`);
+  if (taxOn(env)) {
+    f.set('automatic_tax[enabled]', 'true');
+    f.set('line_items[0][price_data][tax_behavior]', 'exclusive');
+    f.set('shipping_options[0][shipping_rate_data][tax_behavior]', 'exclusive');
+  }
+  return f;
+}
+
+export async function checkout(db, env, origin, b) {
+  if (!ready(env)) throw new Bad('Checkout is not open yet.', 503);
+  const { it, site } = await live(db, b.item);
+  // The buyer sees both prices before paying. If either changed since, show the new ones first.
+  if (b.price !== it.price_cents || b.shipping !== site.charge_cents) throw new Bad('The price just changed. Reload the page to see the new one.', 409);
+  const f = sessionForm(it, site, origin, env);
   const s = await ask(env, '', f);
   if (!s?.url) throw new Bad('Checkout is not working right now. Try again soon.', 502);
   return { url: s.url };
