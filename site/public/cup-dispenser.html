@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cooler cup dispenser | Impulsive Tech</title>
+<meta name="description" content="A printed sleeve that holds a stack of cups on a water cooler. Twist on the ring that matches your cup. Printed and tested.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  .product { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: start; }
+  .carousel { position: relative; }
+  .carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
+  .slide img { display: block; width: 100%; height: auto; }
+  .slide figcaption { padding: 0.5rem 0.25rem 0; color: #d9d2e0; font-size: 0.9rem; }
+  .carousel-nav { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+  .carousel-nav button { background: #241d2e; color: #fff; border: 1px solid #3a3046; border-radius: 999px; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; cursor: pointer; }
+  .carousel-nav button:hover { background: #ffd60a; color: #17131c; }
+  .dots { display: flex; gap: 0.4rem; flex: 1; justify-content: center; flex-wrap: wrap; }
+  .dots button { width: 0.55rem; height: 0.55rem; border-radius: 999px; border: 0; background: #4a4058; cursor: pointer; padding: 0; }
+  .dots button[aria-current="true"] { background: #ffd60a; }
+  .specs { background: #17131c; border: 1px solid #2c2436; border-radius: 14px; padding: 1.25rem; }
+  .specs h2 { margin: 0 0 0.5rem; }
+  .specs table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .specs th, .specs td { text-align: left; vertical-align: top; padding: 0.5rem 0.4rem; border-bottom: 1px solid #2c2436; }
+  .specs th { width: 42%; color: #cfc6d8; font-weight: 600; }
+  .specs tr:last-child th, .specs tr:last-child td { border-bottom: 0; }
+  .note { border-left: 4px solid #ffd60a; padding: 0.75rem 1rem; margin: 1.5rem 0; }
+  @media (max-width: 900px) { .product { grid-template-columns: 1fr; } }
+</style>
+</head><body>
+<header><div class="w"><a class="logo" href="index.html">Impulsive Tech</a><nav aria-label="Main"><a href="3d-prints.html" aria-current=page>3D prints</a><a href="software.html">Software</a><a href="local.html">Local</a><a href="shops.html">Shops</a><a href="what-i-do.html">Services</a><a href="request.html" class=ask>Request</a></nav></div></header>
+<main>
+<div class="top"><div class="w">
+  <h1>Cooler cup dispenser</h1>
+  <p>Holds a stack of cups on a water cooler so they do not blow away. Twist on the ring that matches your cup.</p>
+  <p><a href="3d-prints.html">← Back to 3D prints</a></p>
+</div></div>
+
+<section><div class="w product">
+  <div>
+    <div class="carousel" id="carousel">
+      <div class="carousel-track" id="track">
+        <figure class="slide"><img src="cup-dispenser/ring_L_v3_7_preview.png" alt="3D render of the 12 oz ring" loading="lazy"><figcaption>12 oz ring, v3.7 render</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/body_v3_7_preview.png" alt="3D render of the dispenser body" loading="lazy"><figcaption>Body, v3.7 render</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3713.jpg" alt="Cup dispenser build photo 1" loading="lazy"><figcaption>Build photo 1</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3715.jpg" alt="Cup dispenser build photo 2" loading="lazy"><figcaption>Build photo 2</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3716.jpg" alt="Cup dispenser build photo 3" loading="lazy"><figcaption>Build photo 3</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3717.jpg" alt="Cup dispenser build photo 4" loading="lazy"><figcaption>Build photo 4</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3718.jpg" alt="Cup dispenser build photo 5" loading="lazy"><figcaption>Build photo 5</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3720.jpg" alt="Cup dispenser build photo 6" loading="lazy"><figcaption>Build photo 6</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3721.jpg" alt="Cup dispenser build photo 7" loading="lazy"><figcaption>Build photo 7</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3722.jpg" alt="Cup dispenser build photo 8" loading="lazy"><figcaption>Build photo 8</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3723.jpg" alt="Cup dispenser build photo 9" loading="lazy"><figcaption>Build photo 9</figcaption></figure>
+        <figure class="slide"><img src="cup-dispenser/IMG_3727.jpg" alt="Cup dispenser build photo 10" loading="lazy"><figcaption>Build photo 10</figcaption></figure>
+      </div>
+      <div class="carousel-nav">
+        <button type="button" id="prev" aria-label="Previous image">←</button>
+        <div class="dots" id="dots"></div>
+        <button type="button" id="next" aria-label="Next image">→</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="specs" aria-labelledby="specs-title">
+    <h2 id="specs-title">Specs</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">What it is</th><td>Universal multi-size hydration sleeve dispenser for a water cooler. Holds a stack of cups upright, with a marker slot and a viewing window.</td></tr>
+        <tr><th scope="row">Cup sizes</th><td>3 oz, 5-7 oz, and 12 oz. Twist-on bayonet rings: white, blue, and red.</td></tr>
+        <tr><th scope="row">Rim fit</th><td>3 oz 57.2 mm; 5-7 oz 65.0-70.3 mm; 12 oz 89.1-90.0 mm outside curled rim.</td></tr>
+        <tr><th scope="row">Cooler mounts</th><td>Igloo #20016 clip bracket, Gatorade and Rubbermaid handle hook or strap saddle, or M30 x 4.0 threaded mount.</td></tr>
+        <tr><th scope="row">Body size</th><td>127.90 x 110.00 x 185.00 mm.</td></tr>
+        <tr><th scope="row">Ring sizes</th><td>12 oz ring 101.32 x 101.32 x 22.00 mm. Universal 5-12 oz ring 102.52 x 102.52 x 24.50 mm.</td></tr>
+        <tr><th scope="row">Material</th><td>1A Black Hyper PLA for the body and clamp. Red, blue, and white PLA rings. PETG or ASA for the universal flex-petal ring.</td></tr>
+        <tr><th scope="row">Print settings</th><td>Body 0.20 mm, 3 walls, 15% infill, Tree(auto) supports, 5 mm brim. Rings 0.28 mm, supports off. Single-color plates.</td></tr>
+        <tr><th scope="row">Print time</th><td>Body 4 h 54 m, 236.96 g. 12 oz ring 24 m 39 s, 15.48 g. Clamp and thumbscrew ready to print.</td></tr>
+        <tr><th scope="row">Status</th><td>Printed and tested. The full kit was assembled and tested with real cups.</td></tr>
+        <tr><th scope="row">Safety</th><td>Cup holder, not a water bottle. Not for hot liquids, not a food-contact surface, not a medical device, not dishwasher safe. Hand wash and dry. PLA can soften in a hot car.</td></tr>
+        <tr><th scope="row">Files</th><td>Free to print for personal use or your own work. Not for resale: do not sell the files or printed copies.</td></tr>
+      </tbody>
+    </table>
+  </aside>
+</div></section>
+
+<section><div class="w">
+  <div class="note"><strong>Price:</strong> set in the store when it is ready. It is not live until the store is deployed.</div>
+  <p>This is a cup holder, not a water bottle. It is not for hot liquids, not a food-contact surface, not a medical device, and not dishwasher safe. Hand wash and dry fully. PLA can soften in a hot car. Files are free to print for personal use or your own work. Do not resell the files or printed copies.</p>
+</div></section>
+</main>
+<footer><div class="w"><span class="logo">Impulsive Tech</span><nav aria-label="Footer"><a href="3d-prints.html">3D prints</a><a href="software.html">Software</a><a href="local.html">Local</a><a href="shops.html">Shops</a><a href="what-i-do.html">Services</a><a href="request.html">Request</a></nav></div></footer>
+<script>
+(function () {
+  var track = document.getElementById('track');
+  var dots = document.getElementById('dots');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  if (!track || !dots) return;
+  var slides = track.children;
+  var current = 0;
+  function buildDots() {
+    dots.innerHTML = '';
+    for (var i = 0; i < slides.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Go to image ' + (i + 1));
+      if (i === 0) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function (idx) { return function () { go(idx); }; }(i));
+      dots.appendChild(b);
+    }
+  }
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    var bs = dots.children;
+    for (var j = 0; j < bs.length; j++) {
+      if (j === current) bs[j].setAttribute('aria-current', 'true');
+      else bs[j].removeAttribute('aria-current');
+    }
+  }
+  buildDots();
+  prev.addEventListener('click', function () { go(current - 1); });
+  next.addEventListener('click', function () { go(current + 1); });
+  track.addEventListener('scroll', function () {
+    var idx = Math.round(track.scrollLeft / slides[0].offsetWidth);
+    if (idx !== current) {
+      current = idx;
+      var bs = dots.children;
+      for (var j = 0; j < bs.length; j++) {
+        if (j === idx) bs[j].setAttribute('aria-current', 'true');
+        else bs[j].removeAttribute('aria-current');
+      }
+    }
+  }, { passive: true });
+})();
+</script>
+</body></html>
