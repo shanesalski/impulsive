@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cooler cup dispenser | Impulsive Tech</title>
-<meta name="description" content="A printed sleeve that holds a stack of cups on a water cooler. Twist on the ring that matches your cup. Printed and tested.">
+<title>Universal Multi-Size Hydration Sleeve Dispenser | Impulsive Tech</title>
+<meta name="description" content="A printed sleeve that holds a stack of cups on a water cooler. Twist on the ring that matches your cup. The 12 oz ring is printed; the body and clamp are made to order.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
+  .subtitle { color: #cfc6d8; font-size: 1.05rem; }
   .product { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: start; }
   .carousel { position: relative; }
   .carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
@@ -14,11 +15,12 @@
   .slide img { display: block; width: 100%; height: auto; }
   .slide figcaption { padding: 0.5rem 0.25rem 0; color: #d9d2e0; font-size: 0.9rem; }
   .carousel-nav { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
-  .carousel-nav button { background: #241d2e; color: #fff; border: 1px solid #3a3046; border-radius: 999px; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; cursor: pointer; }
+  .carousel-nav button { background: #241d2e; color: #fff; border: 1px solid #3a3046; border-radius: 999px; width: 2.75rem; height: 2.75rem; font-size: 1.1rem; cursor: pointer; }
   .carousel-nav button:hover { background: #ffd60a; color: #17131c; }
   .dots { display: flex; gap: 0.4rem; flex: 1; justify-content: center; flex-wrap: wrap; }
-  .dots button { width: 0.55rem; height: 0.55rem; border-radius: 999px; border: 0; background: #4a4058; cursor: pointer; padding: 0; }
-  .dots button[aria-current="true"] { background: #ffd60a; }
+  .dots button { width: 2rem; height: 2rem; border-radius: 999px; border: 0; background: transparent; cursor: pointer; padding: 0; }
+  .dots button::before { content: ""; display: block; width: 0.55rem; height: 0.55rem; margin: 0.725rem auto; border-radius: 999px; background: #4a4058; }
+  .dots button[aria-current="true"]::before { background: #ffd60a; }
   .specs { background: #17131c; border: 1px solid #2c2436; border-radius: 14px; padding: 1.25rem; }
   .specs h2 { margin: 0 0 0.5rem; }
   .specs table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
@@ -26,14 +28,16 @@
   .specs th { width: 42%; color: #cfc6d8; font-weight: 600; }
   .specs tr:last-child th, .specs tr:last-child td { border-bottom: 0; }
   .note { border-left: 4px solid #ffd60a; padding: 0.75rem 1rem; margin: 1.5rem 0; }
+  .buyrow { margin: 0 0 1.5rem; text-align: center; }
+  .buyrow .b { min-height: 48px; padding: 0 24px; }
   @media (max-width: 900px) { .product { grid-template-columns: 1fr; } }
 </style>
 </head><body>
 <header><div class="w"><a class="logo" href="index.html">Impulsive Tech</a><nav aria-label="Main"><a href="3d-prints.html" aria-current=page>3D prints</a><a href="software.html">Software</a><a href="local.html">Local</a><a href="shops.html">Shops</a><a href="what-i-do.html">Services</a><a href="request.html" class=ask>Request</a></nav></div></header>
 <main>
 <div class="top"><div class="w">
-  <h1>Cooler cup dispenser</h1>
-  <p>Holds a stack of cups on a water cooler so they do not blow away. Twist on the ring that matches your cup.</p>
+  <h1>Universal Multi-Size Hydration Sleeve Dispenser</h1>
+  <p class="subtitle">Cooler cup dispenser. Holds a stack of cups on a water cooler so they do not blow away. Twist on the ring that matches your cup.</p>
   <p><a href="3d-prints.html">← Back to 3D prints</a></p>
 </div></div>
 
@@ -69,22 +73,24 @@
         <tr><th scope="row">What it is</th><td>Universal multi-size hydration sleeve dispenser for a water cooler. Holds a stack of cups upright, with a marker slot and a viewing window.</td></tr>
         <tr><th scope="row">Cup sizes</th><td>3 oz, 5-7 oz, and 12 oz. Twist-on bayonet rings: white, blue, and red.</td></tr>
         <tr><th scope="row">Rim fit</th><td>3 oz 57.2 mm; 5-7 oz 65.0-70.3 mm; 12 oz 89.1-90.0 mm outside curled rim.</td></tr>
-        <tr><th scope="row">Cooler mounts</th><td>Igloo #20016 clip bracket, Gatorade and Rubbermaid handle hook or strap saddle, or M30 x 4.0 threaded mount.</td></tr>
+        <tr><th scope="row">Cooler mounts</th><td>Clip bracket, handle hook or strap saddle, or M30 x 4.0 threaded mount.</td></tr>
+        <tr><th scope="row">What is printed</th><td>12 oz ring v3.7 is printed. 3 oz and 5-7 oz rings are earlier versions, backward compatible. Universal 5-12 oz ring is designed, not sliced or printed. Clamp v3.5 and thumbscrew v3.2.1 are ready to print.</td></tr>
         <tr><th scope="row">Body size</th><td>127.90 x 110.00 x 185.00 mm.</td></tr>
         <tr><th scope="row">Ring sizes</th><td>12 oz ring 101.32 x 101.32 x 22.00 mm. Universal 5-12 oz ring 102.52 x 102.52 x 24.50 mm.</td></tr>
         <tr><th scope="row">Material</th><td>1A Black Hyper PLA for the body and clamp. Red, blue, and white PLA rings. PETG or ASA for the universal flex-petal ring.</td></tr>
         <tr><th scope="row">Print settings</th><td>Body 0.20 mm, 3 walls, 15% infill, Tree(auto) supports, 5 mm brim. Rings 0.28 mm, supports off. Single-color plates.</td></tr>
         <tr><th scope="row">Print time</th><td>Body 4 h 54 m, 236.96 g. 12 oz ring 24 m 39 s, 15.48 g. Clamp and thumbscrew ready to print.</td></tr>
-        <tr><th scope="row">Status</th><td>Printed and tested. The full kit was assembled and tested with real cups.</td></tr>
+        <tr><th scope="row">Status</th><td>12 oz ring printed. Body and clamp are made to order; not yet printed or assembled.</td></tr>
         <tr><th scope="row">Safety</th><td>Cup holder, not a water bottle. Not for hot liquids, not a food-contact surface, not a medical device, not dishwasher safe. Hand wash and dry. PLA can soften in a hot car.</td></tr>
-        <tr><th scope="row">Files</th><td>Free to print for personal use or your own work. Not for resale: do not sell the files or printed copies.</td></tr>
+        <tr><th scope="row">Files</th><td>Free to print for personal use or your own work. Not for resale: do not sell the files or printed copies. <a href="/cup-dispenser/cup-dispenser-kit-stl.zip" download>Download the free STL pack</a></td></tr>
       </tbody>
     </table>
   </aside>
 </div></section>
 
 <section><div class="w">
-  <div class="note"><strong>Price:</strong> set in the store when it is ready. It is not live until the store is deployed.</div>
+  <div class="note"><strong>Price:</strong> $33.05, plus $8.95 shipping, for $42.00 when ready. Not in the store yet.</div>
+  <p class="buyrow"><a class="b o" href="request.html">Ask about this build</a></p>
   <p>This is a cup holder, not a water bottle. It is not for hot liquids, not a food-contact surface, not a medical device, and not dishwasher safe. Hand wash and dry fully. PLA can soften in a hot car. Files are free to print for personal use or your own work. Do not resell the files or printed copies.</p>
 </div></section>
 </main>
@@ -111,7 +117,7 @@
   }
   function go(i) {
     current = Math.max(0, Math.min(slides.length - 1, i));
-    track.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+    track.scrollTo({ left: i * slides[0].offsetWidth, behavior: 'smooth' });
     var bs = dots.children;
     for (var j = 0; j < bs.length; j++) {
       if (j === current) bs[j].setAttribute('aria-current', 'true');
@@ -121,6 +127,14 @@
   buildDots();
   prev.addEventListener('click', function () { go(current - 1); });
   next.addEventListener('click', function () { go(current + 1); });
+  var startX = null;
+  track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    if (startX == null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  }, { passive: true });
   track.addEventListener('scroll', function () {
     var idx = Math.round(track.scrollLeft / slides[0].offsetWidth);
     if (idx !== current) {
