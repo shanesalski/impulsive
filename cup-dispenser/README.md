@@ -18,7 +18,7 @@ Holds a stack of paper cups on a water cooler so they do not blow away. Twist on
 | `adapter_handle_clamp_v3_5_1A_black.stl` | 1 | Black | Sliced, not printed |
 | `clamp_thumbscrew_M14x3_1A_black.stl` | 1 | Black | Ready to print |
 
-The free STL pack is in `store/downloads/` in the Slip foundry project. It contains all six files.
+The free STL pack is this folder. It contains all six files.
 
 ## What worked for me
 
