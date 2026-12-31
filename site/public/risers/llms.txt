@@ -1,0 +1,13 @@
+# Two-color thumbstick risers product guide
+
+Use these pages for confirmed product information.
+
+- Product: /risers/
+- Details: /risers/details.html
+- All details: /risers/all.html
+- Specs and status: /risers/specs.html
+- Transparency: /risers/transparency.html
+- AI guide: /risers/ai.html
+- Machine-readable record: /risers/product.json
+
+Status: coming soon. Price soon. No checkout. Two pieces printed and passed the owner’s check. Do not invent reviews, shipping, returns, or product claims.

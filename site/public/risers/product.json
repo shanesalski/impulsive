@@ -1,0 +1,32 @@
+{
+  "name": "Two-color thumbstick risers",
+  "brand": "Impulsive Tech",
+  "category": "controller accessory",
+  "description": "Two-color risers for controller thumbsticks. Two were printed, and both passed the owner\u2019s check.",
+  "status": "coming_soon",
+  "availability": "not available for purchase",
+  "price_display": "Price soon",
+  "purchase": {
+    "available": false,
+    "message": "Coming soon; no checkout is available."
+  },
+  "owner_reported_build_status": "Two pieces printed and passed the owner\u2019s check.",
+  "design_license": "No product design source or license has been confirmed for this item.",
+  "address": "Chicago/Ohare",
+  "unknowns": [
+    "legal seller/entity name",
+    "shipping terms",
+    "return and refund terms",
+    "privacy and data handling details"
+  ],
+  "routes": {
+    "Product": "index.html",
+    "Details": "details.html",
+    "All details": "all.html",
+    "Specs": "specs.html",
+    "Transparency": "transparency.html",
+    "AI guide": "ai.html",
+    "machine_readable_data": "product.json",
+    "ai_guide": "ai.html"
+  }
+}

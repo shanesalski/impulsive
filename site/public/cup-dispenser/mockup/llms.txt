@@ -1,6 +1,6 @@
 # Cup dispenser product guide
 
-This is an in-progress product design. Do not describe it as a completed or working kit, available stock, or an active offer.
+This product page records an owner-confirmed working kit and one kit in stock. Do not claim independent full-kit testing; it is not recorded.
 
 - Product listing: /cup-dispenser/mockup/
 - Details: /cup-dispenser/mockup/details.html
@@ -11,6 +11,6 @@ This is an in-progress product design. Do not describe it as a completed or work
 - Machine-readable product data: /cup-dispenser/mockup/product.json
 - Download: /cup-dispenser/cup-dispenser-kit-stl.zip
 
-Current status: the owner-confirmed kit is in stock. The v3.7 12 oz ring is printed; the body and clamp are part of the kit the owner confirms works. Independent full-kit testing is not recorded. The approved sale price is $33.05 + $8.95 shipping ($42.00); this mockup has no checkout. Free STL files are for personal use; do not resell the files or copies. No medical, food-contact, or hot-liquid claims.
+Current status: the owner-confirmed kit is in stock. The v3.7 12 oz ring is printed; the body and clamp are part of the kit the owner confirms works. Independent full-kit testing is not recorded. The approved sale price is $33.05 + $8.95 shipping ($42.00); the product page has a Buy link. Free STL files are for personal use; do not resell the files or copies. No medical, food-contact, or hot-liquid claims.
 
 Questions: mailto:support@sidelineshift.com

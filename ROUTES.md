@@ -1,36 +1,24 @@
-# Cup dispenser mockup routes
+# 3D print product routes
 
-The static mockup lives under `site/public/cup-dispenser/mockup/`.
+The product cards on `/3d-prints.html` link to a dedicated product route. Each route uses the light product layout in the existing cup mockup stylesheet and links to details, all details, specs/status, transparency, and AI guidance.
 
-| Page | Path | Purpose |
-|---|---|---|
-| Product listing | `/cup-dispenser/mockup/` | One product card and entry point |
-| Details | `/cup-dispenser/mockup/details.html` | Short description, fit, status, draft quote, ask action |
-| All details | `/cup-dispenser/mockup/all.html` | Full specs, status, license, and transparency summary |
-| Specs/download | `/cup-dispenser/mockup/specs.html` | Build details and prominent free STL link |
-| Transparency | `/cup-dispenser/mockup/transparency.html` | Seller and product facts, with unknowns marked |
-| AI guide | `/cup-dispenser/mockup/ai.html` | Plain-language route and claims guide |
-| Product data | `/cup-dispenser/mockup/product.json` | Machine-readable product facts |
-| Local discovery | `/cup-dispenser/mockup/llms.txt` | Product-specific AI discovery hints |
-| Root discovery | `/llms.txt` | Points to the product and its supporting pages |
-| STL archive | `/cup-dispenser/cup-dispenser-kit-stl.zip` | Existing free archive |
+| Product | Product page | Specs / status | Special action |
+|---|---|---|---|
+| Snap-on driving wheel, printed | `/wheel/` | `/wheel/specs.html` | Coming soon; source and CC BY 4.0 credit |
+| Two-color thumbstick risers | `/risers/` | `/risers/specs.html` | Coming soon; custom SVG illustration |
+| Universal Multi-Size Hydration Sleeve Dispenser | `/cup-dispenser.html` | `/cup-dispenser/mockup/specs.html` | Existing Buy link and free STL ZIP |
 
-## Click flow
+For wheel and risers, the flow is product → details → all details → specs/status → transparency. Cup retains its existing product URL and mockup subroutes; the product and detail page lead to all details, then specs/download and transparency. Product cards and page navigation use ordinary links. Product-level `product.json` and `llms.txt` files support discovery. The existing root `/llms.txt` points to all product routes.
 
-1. Product card image, title, and “See details” are ordinary links to `details.html`.
-2. Details links to `all.html`; its primary action is “All details.”
-3. `all.html` links to `specs.html`, where “Download free STL pack” points to `/cup-dispenser/cup-dispenser-kit-stl.zip`.
-4. Every page has consistent product navigation and breadcrumb links. The ask action uses a `mailto:` link. There is no checkout in this mockup; the live page has Buy.
+## Verified owner facts and limits
 
-## Accessibility and responsive notes
+- Address shown on each transparency route: exactly `Chicago/Ohare`.
+- Legal seller/entity, return, and privacy details remain `[To be confirmed]`.
+- Cup: one owner-confirmed working kit in stock; independent full-kit testing is not recorded; current listed amount is $33.05 item + $8.95 shipping = $42.00; free STL zip is linked on specs.
+- Wheel: printed in about two hours, assembled and working; price soon; no checkout.
+- Risers: two printed and both passed owner’s check; price soon; no checkout.
+- No reviews or shipping/return promises are added.
 
-- Each page sets English as its language and has a unique title and description.
-- Headings follow a page-level `h1`; navigation landmarks have labels; the listing card uses a real anchor.
-- Links have visible focus outlines, underlines, and readable names. The download is a text link styled as a button.
-- Layout uses a narrow mobile-first single column, then wider card and content grids. Navigation wraps on small screens.
-- No autoplay or JavaScript is used. Reduced-motion preferences disable smooth scrolling.
-- Verify contrast, keyboard operation, zoom/reflow, and screen-reader output in a browser before production use.
+## Browser verification checklist
 
-## Product status caveat
-
-The owner-confirmed kit is in stock; independent full-kit testing is not recorded. This mockup has no checkout and is design-only, but it reflects the live kit status.
+Open each product card. Follow product → details → all details → specs → transparency. For cups, download the ZIP, return to product, and confirm the existing Buy link still reaches checkout. Check each JSON and `llms.txt` URL. Resize to a narrow viewport and check that navigation wraps, content stays readable, and focus is visible. Static inspection does not establish full WCAG conformance.

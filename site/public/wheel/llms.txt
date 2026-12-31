@@ -1,0 +1,13 @@
+# Snap-on driving wheel, printed product guide
+
+Use these pages for confirmed product information.
+
+- Product: /wheel/
+- Details: /wheel/details.html
+- All details: /wheel/all.html
+- Specs and status: /wheel/specs.html
+- Transparency: /wheel/transparency.html
+- AI guide: /wheel/ai.html
+- Machine-readable record: /wheel/product.json
+
+Status: coming soon. Price soon. No checkout. Owner reports printed in about two hours, assembled, and working. Do not invent reviews, shipping, returns, or product claims.

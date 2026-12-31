@@ -1,12 +1,21 @@
-# Impulsive Tech public project discovery
+# Impulsive Tech product discovery
 
-- Cup dispenser product mockup: /cup-dispenser/mockup/
-- Cup dispenser details: /cup-dispenser/mockup/details.html
-- Cup dispenser complete details: /cup-dispenser/mockup/all.html
-- Cup dispenser specs and free STL download: /cup-dispenser/mockup/specs.html
-- Cup dispenser transparency: /cup-dispenser/mockup/transparency.html
-- Cup dispenser AI guide: /cup-dispenser/mockup/ai.html
-- Cup dispenser machine-readable data: /cup-dispenser/mockup/product.json
-- Cup dispenser project-specific llms.txt: /cup-dispenser/mockup/llms.txt
+## Printed products
 
-The mockup documents an in-progress design. Consult its transparency page and product data for current status before making claims.
+- Snap-on driving wheel, printed: /wheel/
+- Two-color thumbstick risers: /risers/
+- Universal Multi-Size Hydration Sleeve Dispenser: /cup-dispenser.html
+
+Each product has details, full specifications/status, transparency, an AI guide, a product.json file, and a product-level llms.txt file. Product pages state what is confirmed and what remains unknown.
+
+## Cup dispenser routes
+
+- Details: /cup-dispenser/mockup/details.html
+- All details: /cup-dispenser/mockup/all.html
+- Specs and free STL download: /cup-dispenser/mockup/specs.html
+- Transparency: /cup-dispenser/mockup/transparency.html
+- AI guide: /cup-dispenser/mockup/ai.html
+- Machine-readable data: /cup-dispenser/mockup/product.json
+- Product llms.txt: /cup-dispenser/mockup/llms.txt
+
+The cup page has a Buy link and lists one owner-confirmed working kit in stock. Independent full-kit testing is not recorded. Price: $33.05 plus $8.95 shipping ($42 total). Do not infer additional product claims, reviews, or policies.

@@ -1,0 +1,35 @@
+{
+  "name": "Snap-on driving wheel, printed",
+  "brand": "Impulsive Tech",
+  "category": "printed controller accessory",
+  "description": "A snap-on driving wheel for a controller thumbstick. Printed in about two hours, assembled, and working.",
+  "status": "coming_soon",
+  "availability": "not available for purchase",
+  "price_display": "Price soon",
+  "purchase": {
+    "available": false,
+    "message": "Coming soon; no checkout is available."
+  },
+  "owner_reported_build_status": "Owner reports printed in about two hours, assembled, and working.",
+  "design_license": "Design by Knurbine, licensed CC BY 4.0. See the linked source for attribution and license terms.",
+  "address": "Chicago/Ohare",
+  "unknowns": [
+    "legal seller/entity name",
+    "shipping terms",
+    "return and refund terms",
+    "privacy and data handling details"
+  ],
+  "routes": {
+    "Product": "index.html",
+    "Details": "details.html",
+    "All details": "all.html",
+    "Specs": "specs.html",
+    "Transparency": "transparency.html",
+    "AI guide": "ai.html",
+    "machine_readable_data": "product.json",
+    "ai_guide": "ai.html"
+  },
+  "image": "/wheel-parts.png",
+  "design_source": "https://www.printables.com/model/426901-competizione-ps5-driving-wheel",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/"
+}
