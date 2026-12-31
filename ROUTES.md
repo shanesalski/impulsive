@@ -5,7 +5,7 @@ The product cards on `/3d-prints.html` link to a dedicated product route. Each r
 | Product | Product page | Specs / status | Special action |
 |---|---|---|---|
 | Snap-on driving wheel, printed | `/wheel/` | `/wheel/specs.html` | Coming soon; source and CC BY 4.0 credit |
-| Two-color thumbstick risers | `/risers/` | `/risers/specs.html` | Coming soon; custom SVG illustration |
+| Two-color thumbstick risers | `/risers/` | `/risers/specs.html` | Removed from the store; standalone page with a back link; SVG illustration; no image/model available |
 | Universal Multi-Size Hydration Sleeve Dispenser | `/cup-dispenser.html` | `/cup-dispenser/mockup/specs.html` | Existing Buy link and free STL ZIP |
 
 For wheel and risers, the flow is product → details → all details → specs/status → transparency. Cup retains its existing product URL and mockup subroutes; the product and detail page lead to all details, then specs/download and transparency. Product cards and page navigation use ordinary links. Product-level `product.json` and `llms.txt` files support discovery. The existing root `/llms.txt` points to all product routes.

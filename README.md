@@ -17,4 +17,4 @@ Adding a new build: [docs/build-pipeline.md](docs/build-pipeline.md).
 
 ## Cup dispenser mockup
 
-The uncommitted shop mockup is documented in [ROUTES.md](ROUTES.md). Before production use, confirm the legal seller/entity name and business address, returns/refunds policy, and privacy/data handling details. The owner-confirmed kit is in stock; independent full-kit testing is not recorded. The mockup is design-only and has no checkout.
+The click-through guide is [walkthrough.html](walkthrough.html); the current status and commit map are in [WORK-INDEX.md](WORK-INDEX.md). Before production use, confirm the legal seller/entity name and business address, returns/refunds policy, and privacy/data handling details. The owner-confirmed kit is in stock; independent full-kit testing is not recorded. The mockup is design-only and has no checkout.
