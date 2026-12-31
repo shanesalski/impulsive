@@ -1,0 +1,28 @@
+{
+  "name": "Universal Multi-Size Hydration Sleeve Dispenser",
+  "brand": "Impulsive Tech",
+  "status": "in progress",
+  "stock": { "completed_current_kits": 0, "available_for_purchase": false },
+  "build": {
+    "printed": ["12 oz ring L v3.7, PLA, 27 minutes, 15.48 g"],
+    "not_printed": ["current v3.7 body", "current clamp and thumbscrew"],
+    "full_kit_assembly_test": false,
+    "body_dimensions_mm": [127.9, 110, 185],
+    "body_slice_estimate": { "time": "4 h 04 m", "weight_g": 160.36, "printed": false },
+    "ring_12oz_dimensions_mm": [101.32, 101.32, 22],
+    "cup_rim_outer_diameter_mm": { "3oz": [57.2, 57.2], "5oz": [65, 70.3], "7oz": [69.9, 69.9], "12oz": [89.1, 90] }
+  },
+  "price_quote": { "amount_usd": 33.05, "shipping_usd": 8.95, "total_usd": 42, "active_offer": false },
+  "license_summary": "Free files for personal use. Do not resell files or copies. Any future printed kit is for the buyer's own use.",
+  "safety": ["not a medical device", "not for food contact", "not for hot liquids"],
+  "contact": "support@sidelineshift.com",
+  "routes": {
+    "product": "index.html",
+    "details": "details.html",
+    "all_details": "all.html",
+    "specs_and_download": "specs.html",
+    "transparency": "transparency.html",
+    "ai_guide": "ai.html",
+    "stl_download": "/cup-dispenser/cup-dispenser-kit-stl.zip"
+  }
+}

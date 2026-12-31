@@ -1,0 +1,12 @@
+# Impulsive Tech public project discovery
+
+- Cup dispenser product mockup: /cup-dispenser/mockup/
+- Cup dispenser details: /cup-dispenser/mockup/details.html
+- Cup dispenser complete details: /cup-dispenser/mockup/all.html
+- Cup dispenser specs and free STL download: /cup-dispenser/mockup/specs.html
+- Cup dispenser transparency: /cup-dispenser/mockup/transparency.html
+- Cup dispenser AI guide: /cup-dispenser/mockup/ai.html
+- Cup dispenser machine-readable data: /cup-dispenser/mockup/product.json
+- Cup dispenser project-specific llms.txt: /cup-dispenser/mockup/llms.txt
+
+The mockup documents an in-progress design. Consult its transparency page and product data for current status before making claims.
