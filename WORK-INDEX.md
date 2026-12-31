@@ -29,6 +29,7 @@ Branch: `sync/cup-product-pages-20261231`
 - `1924dd0` — WebP fallbacks on 3D-print cards.
 - `c73e5fb` — remove cup photo from risers and add red cup build photo.
 - `b3963d8` — remove risers item from store and link back to 3D prints.
+- `2392ac6` — add `WORK-INDEX.md` and `walkthrough.html`; update README/ROUTES.
 
 ## Files worth opening first
 
