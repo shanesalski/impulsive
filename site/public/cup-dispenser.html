@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cooler cup dispenser | Impulsive Tech</title>
 <meta name="description" content="A printed sleeve that holds a stack of cups on a water cooler. Twist on the ring that matches your cup. Printed and tested.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
   .product { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2rem; align-items: start; }
@@ -12,20 +12,20 @@
   .carousel-track::-webkit-scrollbar { display: none; }
   .slide { flex: 0 0 100%; scroll-snap-align: start; margin: 0; }
   .slide img { display: block; width: 100%; height: auto; }
-  .slide figcaption { padding: 0.5rem 0.25rem 0; color: #d9d2e0; font-size: 0.9rem; }
+  .slide figcaption { padding: 0.5rem 0.25rem 0; color: var(--muted); font-size: 0.9rem; }
   .carousel-nav { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
-  .carousel-nav button { background: #241d2e; color: #fff; border: 1px solid #3a3046; border-radius: 999px; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; cursor: pointer; }
-  .carousel-nav button:hover { background: #ffd60a; color: #17131c; }
+  .carousel-nav button { background: var(--bg); color: var(--ink); border: 1px solid var(--field); border-radius: 999px; width: 2.25rem; height: 2.25rem; font-size: 1.1rem; cursor: pointer; }
+  .carousel-nav button:hover { background: var(--tile); }
   .dots { display: flex; gap: 0.4rem; flex: 1; justify-content: center; flex-wrap: wrap; }
-  .dots button { width: 0.55rem; height: 0.55rem; border-radius: 999px; border: 0; background: #4a4058; cursor: pointer; padding: 0; }
-  .dots button[aria-current="true"] { background: #ffd60a; }
-  .specs { background: #17131c; border: 1px solid #2c2436; border-radius: 14px; padding: 1.25rem; }
+  .dots button { width: 0.55rem; height: 0.55rem; border-radius: 999px; border: 0; background: var(--field); cursor: pointer; padding: 0; }
+  .dots button[aria-current="true"] { background: var(--buy); }
+  .specs { background: var(--tag); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; }
   .specs h2 { margin: 0 0 0.5rem; }
   .specs table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-  .specs th, .specs td { text-align: left; vertical-align: top; padding: 0.5rem 0.4rem; border-bottom: 1px solid #2c2436; }
-  .specs th { width: 42%; color: #cfc6d8; font-weight: 600; }
+  .specs th, .specs td { text-align: left; vertical-align: top; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); }
+  .specs th { width: 42%; color: var(--muted); font-weight: 600; }
   .specs tr:last-child th, .specs tr:last-child td { border-bottom: 0; }
-  .note { border-left: 4px solid #ffd60a; padding: 0.75rem 1rem; margin: 1.5rem 0; }
+  main .note { border-left: 4px solid var(--buy); padding: 0.75rem 1rem; margin: 1.5rem 0; }
   @media (max-width: 900px) { .product { grid-template-columns: 1fr; } }
 </style>
 </head><body>

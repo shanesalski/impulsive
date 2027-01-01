@@ -1,9 +1,9 @@
 /* impulsive.tech design tokens. Roles are explained in ../DESIGN.md */
-@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&display=swap");
 
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #141018);
+  --bg: light-dark(#fcfbfa, #141018);
   --tile: light-dark(#f2f0f4, #241e2b);
   --photo: light-dark(#f2f0f4, #cfc9d6);
   --line: light-dark(#ddd8e2, #3a3244);
@@ -14,25 +14,25 @@
   --buy-hover: light-dark(#5a0c23, #8a1f3d);
   --on-buy: #ffffff;
   --link: light-dark(#7a1230, #f29bb0);
-  --tag: #ffd60a;
-  --on-tag: #17131c;
+  --tag: light-dark(#ffffff, #241e2b);
+  --on-tag: light-dark(#17131c, #f6f3f8);
   --ok: light-dark(#0b7a43, #5bd696);
   --warn: light-dark(#8a5a00, #ffc45c);
   --err: light-dark(#b3261e, #ff8a80);
 
-  --display: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
-  --text: "Sofia Sans", "Helvetica Neue", Arial, sans-serif;
-  --t-hero: 800 clamp(48px, 9vw, 104px) / 0.92 var(--display);
-  --t-h2: 800 clamp(32px, 4.4vw, 48px) / 1 var(--display);
-  --t-price: 800 34px / 0.9 var(--display);
-  --t-h3: 700 21px / 1.2 var(--text);
-  --t-body: 400 17px / 1.55 var(--text);
-  --t-small: 400 15px / 1.45 var(--text);
+  --text: "Sofia Sans", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --display: var(--text);
+  --t-hero: 700 clamp(32px, 4.5vw, 48px) / 1.15 var(--display);
+  --t-h2: 700 clamp(24px, 2.6vw, 30px) / 1.25 var(--display);
+  --t-price: 700 18px / 1.3 var(--text);
+  --t-h3: 700 20px / 1.3 var(--text);
+  --t-body: 400 18px / 1.6 var(--text);
+  --t-small: 400 16px / 1.5 var(--text);
 
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
   --s-6: 32px; --s-7: 48px; --s-8: 72px; --s-9: 112px;
-  --s-section: clamp(56px, 8vw, 112px);
-  --width: 1240px;
+  --s-section: clamp(40px, 5vw, 72px);
+  --width: 1100px;
   --gutter: clamp(16px, 4vw, 40px);
 
   --r-tag: 4px;
@@ -107,3 +107,36 @@ nav a.ask{background:var(--buy);color:var(--on-buy);border-radius:var(--r-contro
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.cols h2{font-size:34px}.cols p{margin-top:12px}.cols ul{padding-left:20px}.cols li{margin-top:8px}
 .more{gap:12px;margin-top:24px}.more a{border:1px solid var(--field);border-radius:var(--r-control);padding:0 16px}
 @media(max-width:900px){.offer a,.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* Calm reading: quiet surfaces, thin rules, short lines, one accent */
+p,li,dd{max-width:65ch}
+.logo{font:700 22px/1.2 var(--text)}
+header,footer{border-bottom:1px solid var(--line)}
+.note{background:var(--tile);color:var(--ink)}
+.hero,.top{background:none;border-bottom:1px solid var(--line)}
+.hero p,.top p,.dark p,.ask-page h1+p{font-size:inherit}
+.hero .pad{max-width:320px;margin:auto}
+.top{padding-block:clamp(28px,4vw,48px)}.top h1,.ask-page h1{font:var(--t-hero)}
+.ask-page h2,.cols h2{font:var(--t-h2)}
+.ask-page h2{margin-top:40px}
+.aisles{max-width:var(--width);margin:var(--s-section) auto 0;padding-inline:var(--gutter);gap:var(--s-4)}
+.aisles a,.aisles a:nth-child(n){background:var(--tag);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-control);min-height:0;padding:var(--s-5)}
+.aisles a:hover{border-color:var(--link)}
+.aisles b{font:var(--t-h3);color:var(--link)}.aisles i{font:var(--t-small);color:var(--muted)}
+.aisles a:hover b{text-decoration-thickness:2px}
+.ph{margin-bottom:0;border:1px solid var(--line);border-radius:var(--r-control)}
+.shelf{gap:var(--s-7) var(--s-6)}
+.tag{left:8px;bottom:8px;display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);padding:6px 10px;font:var(--t-small)}
+.tag::before{display:none}.tag b{display:inline;font:var(--t-price)}
+.dark{background:var(--tile);color:var(--ink);border-block:1px solid var(--line)}
+.dark .b.o{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.dark .b.o:hover{background:var(--line)}
+.dark :focus-visible{outline-color:var(--link)}
+.dark+footer,main:has(>.dark:last-child)+footer{border-top:0}
+.big,.cta h2{font:var(--t-h2);max-width:none}
+.lead h1{max-width:22ch}
+.serv dt,.bel h3,.bill .sum{font:var(--t-h3)}
+.bel p{color:var(--muted)}
+.offer b{font:var(--t-h2)}.offer a{padding:var(--s-5) 0}.offer a:hover b{text-decoration-thickness:2px}
+footer{background:var(--tile);color:var(--ink);border-bottom:0;border-top:1px solid var(--line)}
+@media(max-width:900px){.aisles{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.aisles{grid-template-columns:1fr}}
