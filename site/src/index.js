@@ -1,4 +1,4 @@
-import { Bad, cancel, fromShopify, moveJob, now, overview, refund, takeOrder } from './store.js';
+import { Bad, cancel, fromShopify, moveJob, now, overview, refund, takeOrder, TYPE } from './store.js';
 import { checkout, forSale, paidOrder, ready, stripeHook } from './stripe.js';
 import { appSale, channel, MAY_SELL, setChannel, setDesign, ship } from './selling.js';
 import { addRequest, moveRequest } from './requests.js';
@@ -21,7 +21,7 @@ async function route(req, env, ctx) {
   const { pathname: p } = new URL(req.url), m = req.method, db = env.DB;
 
   if (p === '/api/items' && m === 'GET') {
-    const { results } = await db.prepare(`SELECT id, kind, name, text, price_cents, stock, status, url, photo IS NOT NULL AS has_photo FROM items WHERE status != 'draft' ORDER BY created_at DESC`).all();
+    const { results } = await db.prepare(`SELECT id, kind, ${TYPE}, name, text, price_cents, stock, status, url, photo IS NOT NULL AS has_photo FROM items WHERE status != 'draft' ORDER BY created_at DESC`).all();
     return Response.json(results.map(r => ({ ...r, buy: r.kind === 'print' && r.status === 'live' && ready(env) })), { headers: { 'cache-control': 'public, max-age=30' } });
   }
   if (p.startsWith('/img/') && m === 'GET') {
