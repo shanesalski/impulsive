@@ -7,6 +7,9 @@ const id = () => crypto.randomUUID();
 const cents = v => { const n = Math.round(Number(v) * 100); if (!Number.isSafeInteger(n)) throw new Bad('That amount is not a number.'); return n };
 export class Bad extends Error { constructor(m, status = 400) { super(m); this.status = status } }
 
+/** SQL: digital, printed, pickup or linkout. */
+export const TYPE = `COALESCE(type, CASE kind WHEN 'print' THEN 'printed' WHEN 'local' THEN 'pickup' ELSE 'linkout' END) AS type`;
+
 /** Adds or refreshes a message for the owner. A kind the owner keeps dismissing goes quiet until quiet_until. */
 export const note = (db, key, kind, text) => db.prepare(
   `INSERT INTO notes (key, kind, text, at) VALUES (?1, ?2, ?3, ?4)
@@ -103,7 +106,7 @@ export async function overview(db) {
   const [notes, jobs, items, filament, orders, money, lessons, requests, lines, channels, recipe, recipes] = (await db.batch([
     db.prepare(`SELECT key, kind, text, at FROM notes WHERE status = 'open' ORDER BY kind = 'problem' DESC, at DESC LIMIT 50`),
     db.prepare(`SELECT j.id, j.qty, j.status, j.created_at, i.name, i.print_notes, i.designer, o.label FROM print_jobs j JOIN items i ON i.id = j.item_id LEFT JOIN orders o ON o.id = j.order_id WHERE j.status IN ('queued','printing') ORDER BY j.status = 'printing' DESC, j.order_id IS NULL, j.created_at`),
-    db.prepare(`SELECT id, kind, name, price_cents, minutes, stock, status, url, design, designer, design_url, license, changes FROM items ORDER BY kind, name`),
+    db.prepare(`SELECT id, kind, ${TYPE}, name, price_cents, minutes, stock, status, url, design, designer, design_url, license, changes FROM items ORDER BY type, name`),
     db.prepare(`SELECT * FROM filament ORDER BY color`),
     db.prepare(`SELECT o.id, o.label, o.source, o.total_cents, o.created_at, (SELECT COUNT(*) FROM print_jobs j WHERE j.order_id = o.id AND j.status IN ('queued','printing')) AS waiting FROM orders o WHERE status = 'open' ORDER BY created_at LIMIT 100`),
     db.prepare(`SELECT kind, SUM(cents) AS cents FROM ledger WHERE at >= ? GROUP BY kind`).bind(month),

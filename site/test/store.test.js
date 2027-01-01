@@ -114,3 +114,11 @@ test('the back office suggests prices without saving them', async () => {
   assert.equal((await adm('price', { type: 'service', kind: 'advice' })).cents, 6500);
   assert.equal((await adm('price', { type: 'print', grams: -1, minutes: 5 })).s, 400);
 });
+
+test('every item has a type, for the back office and the site', async () => {
+  const types = Object.fromEntries((await adm('overview')).items.map(i => [i.id, i.type]));
+  assert.equal(types.wheel, 'printed'); assert.equal(types['data-mask'], 'digital'); assert.ok(Object.values(types).every(t => ['digital', 'printed', 'pickup', 'linkout'].includes(t)));
+  assert.equal((await adm('item', { name: 'Pretend chair', url: 'https://www.facebook.com/marketplace/item/1', cents: 1500 })).s, 200);
+  const live = await (await fetch(`${U}/api/items`)).json();
+  assert.equal(live.find(i => i.name === 'Pretend chair').type, 'pickup'); assert.equal(live.find(i => i.id === 'data-mask').type, 'digital'); assert.ok(!live.some(i => i.id === 'price-check'));
+});
