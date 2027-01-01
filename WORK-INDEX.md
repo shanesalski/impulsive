@@ -48,6 +48,13 @@ Branch: `sync/cup-product-pages-20261231`
 - `../TASK-416-cup-dispenser-shop.md` — task record in the Slip hub (stale sections; current status is in the task's 2026-12-31 section).
 - `../../SITE_AND_DOMAINS.md` — domain/product-page inventory.
 
+## Ownership/pairing prototype
+
+- `ownership/` contains the builder prototype: design, task/agent templates, read-only recommender, audit helper, config, and tests.
+- Runtime values are in `ownership/config.toml`; no queue URL/repo path is hardcoded in the scripts.
+- The recommender is shadow-only. It does not dispatch or write to Cockpit.
+- `docs/IMAGES.md` indexes cup images/3D previews/depth-map evidence. `CLOSEOUT.md` is the chat closeout.
+
 ## Open risks
 
 - No paid Stripe end-to-end/webhook test has been run.

@@ -1,0 +1,16 @@
+# Runtime values for the read-only ownership/pairing prototype.
+# Edit these values; do not put queue URLs or repo paths back into the scripts.
+queue_url = "http://127.0.0.1:8787/api/queue/read"
+repo_root = "/Users/shanesalski/Slip"
+scan_dirs = [
+  "06-task-queue",
+  "04-handoffs",
+  "projects",
+  "docs",
+  "AGENTS.md",
+  "CLAUDE.md",
+  "workspace-map.md",
+  "planner-prompt.md",
+  "handoff.md",
+  "README.md",
+]
