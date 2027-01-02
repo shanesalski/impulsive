@@ -6,6 +6,10 @@ A small store and back office on Cloudflare Workers and D1. Checkout uses Stripe
 - `src/`: the server. `/admin/*` needs the `ADMIN_TOKEN` secret.
 - `migrations/`: the database.
 
+## Customer data
+
+One privacy policy and one set of terms cover Impulsive Tech and Sideline Shift: https://sidelineshift.com/privacy and https://sidelineshift.com/terms (every page links them in the footer). Orders and requests are never sold or put in a data product. Anyone changing what the store collects follows the data rules in the Sideline Shift app repo, `docs/_shared/data-rules.md`, and updates the privacy policy first.
+
 ## Run and deploy
 
 `npm install`, then `npm test`. To publish: `npx wrangler d1 migrations apply impulsive-store --remote`, then `npx wrangler deploy`.
