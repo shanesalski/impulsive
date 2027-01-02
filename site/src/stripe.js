@@ -2,6 +2,7 @@
 // Anything not marked store=impulsive is ignored.
 import { Bad, note, now, takeOrder } from './store.js';
 import { channel, credit, fee, LICENSES, MAY_SELL } from './selling.js';
+import { keyIsLive } from './catalog.js';
 const enc = new TextEncoder(), STORE = 'impulsive';
 
 /** Checkout stays off until the key and the webhook secret are set. The shipping price is in the channels table. */
@@ -12,7 +13,7 @@ export const taxOn = env => env.STRIPE_TAX === 'on';
 
 async function live(db, item) {
   const [a, b] = await db.batch([
-    db.prepare(`SELECT id, name, text, price_cents, stock, image, design, designer, design_url, license, changes FROM items WHERE id = ? AND kind = 'print' AND status = 'live' AND price_cents IS NOT NULL AND ${MAY_SELL}`).bind(String(item)),
+    db.prepare(`SELECT id, name, text, price_cents, stock, image, design, designer, design_url, license, changes, stripe_price, stripe_price_cents, stripe_live FROM items WHERE id = ? AND kind = 'print' AND status = 'live' AND price_cents IS NOT NULL AND ${MAY_SELL}`).bind(String(item)),
     db.prepare(`SELECT * FROM channels WHERE id = 'site'`)]);
   if (!a.results[0]) throw new Bad('That item is not for sale.', 404);
   return { it: a.results[0], site: b.results[0] };
@@ -31,21 +32,30 @@ async function ask(env, path, body) {
   return r.ok ? s : null;
 }
 
-/** The form sent to Stripe for one item. Prices are tax-exclusive: tax, when on, is added on top at Stripe's page. */
-export function sessionForm(it, site, origin, env) {
+/** True when the item's saved Stripe price can be used: same amount as today's price, and made with a key in the same mode as the checkout key. */
+export const savedPrice = (it, env) => !!it.stripe_price && it.stripe_price_cents === it.price_cents && !!it.stripe_live === keyIsLive(env.STRIPE_KEY);
+
+/** The form sent to Stripe for one item. Prices are tax-exclusive: tax, when on, is added on top at Stripe's page.
+ *  Uses the item's saved catalog price when it can, so the sale shows under the product in Stripe. Otherwise, or with inline=true, it sends the price itself as before. */
+export function sessionForm(it, site, origin, env, inline = false) {
   const f = new URLSearchParams({
     mode: 'payment', success_url: `${origin}/thanks.html?session_id={CHECKOUT_SESSION_ID}`, cancel_url: `${origin}/checkout.html?item=${it.id}`,
-    'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'usd', 'line_items[0][price_data][unit_amount]': it.price_cents, 'line_items[0][price_data][product_data][name]': it.name,
+    'line_items[0][quantity]': '1',
     'shipping_address_collection[allowed_countries][0]': 'US',
     'shipping_options[0][shipping_rate_data][type]': 'fixed_amount', 'shipping_options[0][shipping_rate_data][display_name]': site.charge_cents ? 'Shipping' : 'Free shipping',
     'shipping_options[0][shipping_rate_data][fixed_amount][amount]': site.charge_cents, 'shipping_options[0][shipping_rate_data][fixed_amount][currency]': 'usd',
     'metadata[store]': STORE, 'metadata[item]': it.id, 'payment_intent_data[metadata][store]': STORE,
   });
-  if (credit(it)) f.set('line_items[0][price_data][product_data][description]', credit(it));
-  if (it.image && origin.startsWith('https:')) f.set('line_items[0][price_data][product_data][images][0]', `${origin}/${it.image}`);
+  const saved = !inline && savedPrice(it, env);
+  if (saved) f.set('line_items[0][price]', it.stripe_price); // The saved price is already tax-exclusive.
+  else {
+    f.set('line_items[0][price_data][currency]', 'usd'); f.set('line_items[0][price_data][unit_amount]', it.price_cents); f.set('line_items[0][price_data][product_data][name]', it.name);
+    if (credit(it)) f.set('line_items[0][price_data][product_data][description]', credit(it));
+    if (it.image && origin.startsWith('https:')) f.set('line_items[0][price_data][product_data][images][0]', `${origin}/${it.image}`);
+  }
   if (taxOn(env)) {
     f.set('automatic_tax[enabled]', 'true');
-    f.set('line_items[0][price_data][tax_behavior]', 'exclusive');
+    if (!saved) f.set('line_items[0][price_data][tax_behavior]', 'exclusive');
     f.set('shipping_options[0][shipping_rate_data][tax_behavior]', 'exclusive');
   }
   return f;
@@ -56,8 +66,9 @@ export async function checkout(db, env, origin, b) {
   const { it, site } = await live(db, b.item);
   // The buyer sees both prices before paying. If either changed since, show the new ones first.
   if (b.price !== it.price_cents || b.shipping !== site.charge_cents) throw new Bad('The price just changed. Reload the page to see the new one.', 409);
-  const f = sessionForm(it, site, origin, env);
-  const s = await ask(env, '', f);
+  // If Stripe won't take the saved price (archived, or the key can't read it), sell the same item the old way rather than lose the sale.
+  let s = await ask(env, '', sessionForm(it, site, origin, env));
+  if (!s?.url && savedPrice(it, env)) s = await ask(env, '', sessionForm(it, site, origin, env, true));
   if (!s?.url) throw new Bad('Checkout is not working right now. Try again soon.', 502);
   return { url: s.url };
 }

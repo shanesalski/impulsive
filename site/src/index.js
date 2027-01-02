@@ -4,6 +4,7 @@ import { appSale, channel, MAY_SELL, setChannel, setDesign, ship } from './selli
 import { addRequest, moveRequest } from './requests.js';
 import { dismiss, runManager } from './manager.js';
 import { printPrice, servicePrice } from './pricing.js';
+import { buildFeed, catalogReady, feedCsv, feedStatus, sendFeed, siteOrigin, syncCatalog } from './catalog.js';
 const enc = new TextEncoder();
 async function same(a, b) { const [x, y] = await Promise.all([a, b].map(s => crypto.subtle.digest('SHA-256', enc.encode(s)))); return crypto.subtle.timingSafeEqual(x, y) }
 const int = (v, what) => { const n = Number(v); if (!Number.isSafeInteger(n) || n < 1) throw new Bad(`${what} must be a whole number above 0.`); return n };
@@ -18,7 +19,9 @@ export default {
 };
 
 async function route(req, env, ctx) {
-  const { pathname: p } = new URL(req.url), m = req.method, db = env.DB;
+  const { pathname: p, origin } = new URL(req.url), m = req.method, db = env.DB;
+  // After a price or designer change, bring that item's Stripe product up to date in the background. A failure leaves a note; checkout keeps working.
+  const resync = item => { if (catalogReady(env)) ctx.waitUntil(syncCatalog(db, env, origin, { item }).catch(e => console.error('Stripe catalog sync failed', e.message))) };
 
   if (p === '/api/items' && m === 'GET') {
     const { results } = await db.prepare(`SELECT id, kind, ${TYPE}, name, text, price_cents, stock, status, url, photo IS NOT NULL AS has_photo FROM items WHERE status != 'draft' ORDER BY created_at DESC`).all();
@@ -65,6 +68,8 @@ async function route(req, env, ctx) {
       const cell = v => { const s = String(v ?? ''); return `"${(/^[=+\-@\t]/.test(s) && isNaN(s) ? "'" + s : s).replace(/"/g, '""')}"` };
       return new Response(['date,type,dollars,source,order,note', ...results.map(r => [r.at, r.kind, (r.cents / 100).toFixed(2), r.source, r.label, r.note].map(cell).join(','))].join('\n'), { headers: { 'content-type': 'text/csv' } });
     }
+    if (p === '/admin/stripe-feed.csv' && m === 'GET') return new Response(feedCsv((await buildFeed(db, siteOrigin(env, origin))).rows), { headers: { 'content-type': 'text/csv' } });
+    if (p === '/admin/stripe-feed' && m === 'GET') return Response.json(await feedStatus(db, env, new URL(req.url).searchParams.get('id')));
     if (m !== 'POST') return new Response('Not found', { status: 404 });
     const b = await req.json().catch(() => { throw new Bad('That was not readable.') });
     if (p === '/admin/job') { const r = await moveJob(db, String(b.id), b); if (b.action !== 'start') ctx.waitUntil(runManager(db)); return Response.json(r) }
@@ -81,7 +86,7 @@ async function route(req, env, ctx) {
       const url = b.url ? new URL(words(b.url, 'Link', 500)) : null; if (url && (url.protocol !== 'https:' || !/(^|\.)facebook\.com$/.test(url.hostname))) throw new Bad('The link must be an https facebook.com link.');
       if (b.photo && (b.photo.length > 700000 || !b.photo.startsWith('/9j/'))) throw new Bad('The photo must be a JPEG under 500 KB.');
       if (b.status != null && !['draft', 'live', 'sold'].includes(b.status)) throw new Bad('Status must be draft, live or sold.');
-      if (b.id) { const r = await db.prepare('UPDATE items SET price_cents = COALESCE(?, price_cents), status = COALESCE(?, status) WHERE id = ? AND (? IS NOT \'live\' OR (COALESCE(?, price_cents) IS NOT NULL AND ' + MAY_SELL + ')) RETURNING id').bind(b.cents ? int(b.cents, 'Price') : null, b.status ?? null, String(b.id), b.status ?? null, b.cents ?? null).first(); if (!r) throw new Bad('Set a price, and say who designed it, before it goes live.'); return Response.json(r) }
+      if (b.id) { const r = await db.prepare('UPDATE items SET price_cents = COALESCE(?, price_cents), status = COALESCE(?, status) WHERE id = ? AND (? IS NOT \'live\' OR (COALESCE(?, price_cents) IS NOT NULL AND ' + MAY_SELL + ')) RETURNING id').bind(b.cents ? int(b.cents, 'Price') : null, b.status ?? null, String(b.id), b.status ?? null, b.cents ?? null).first(); if (!r) throw new Bad('Set a price, and say who designed it, before it goes live.'); resync(r.id); return Response.json(r) }
       if (!url) throw new Bad('Add the Facebook link.');
       const nid = 'fb-' + crypto.randomUUID().slice(0, 8);
       await db.prepare(`INSERT INTO items (id, kind, name, text, price_cents, stock, status, url, photo, created_at) VALUES (?, 'local', ?, ?, ?, 1, 'live', ?, ?, ?)`).bind(nid, words(b.name, 'Name', 100), String(b.text ?? '').slice(0, 300), int(b.cents, 'Price'), url.href, b.photo ?? null, now()).run();
@@ -94,13 +99,15 @@ async function route(req, env, ctx) {
       return Response.json({ ok: true });
     }
     if (p === '/admin/expense') { await db.prepare(`INSERT INTO ledger (at, kind, cents, note) VALUES (?, 'expense', ?, ?)`).bind(now(), -int(b.cents, 'Cost'), words(b.note, 'What it was for', 200)).run(); return Response.json({ ok: true }) }
-    if (p === '/admin/design') return Response.json(await setDesign(db, b));
+    if (p === '/admin/design') { const r = await setDesign(db, b); resync(String(b.id)); return Response.json(r) }
     if (p === '/admin/channel') return Response.json(await setChannel(db, b));
     if (p === '/admin/request') return Response.json(await moveRequest(db, String(b.id), b.action));
     if (p === '/admin/price') { // Works out a suggested price. Saves nothing.
       try { return Response.json(b.type === 'print' ? printPrice({ grams: b.grams, minutes: b.minutes, handsOnMin: b.hands_on || undefined, shipping: (await channel(db, 'site')).charge_cents }) : servicePrice({ kind: b.kind, hours: b.hours, rush: b.rush === 'yes', worth: b.cents ?? 0 })) }
       catch (e) { if (e instanceof RangeError) throw new Bad(e.message); throw e }
     }
+    if (p === '/admin/stripe-sync') return Response.json(await syncCatalog(db, env, origin, { dry: b.dry === true, item: b.item ?? null }));
+    if (p === '/admin/stripe-feed') return Response.json(await sendFeed(db, env, origin, { dry: b.dry === true }));
     if (p === '/admin/dismiss') { await dismiss(db, String(b.key)); return Response.json({ ok: true }) }
     if (p === '/admin/check') return Response.json(await runManager(db));
   }
