@@ -4,7 +4,7 @@ import { appSale, channel, MAY_SELL, setChannel, setDesign, ship } from './selli
 import { addRequest, moveRequest } from './requests.js';
 import { dismiss, runManager } from './manager.js';
 import { printPrice, servicePrice } from './pricing.js';
-import { buildFeed, catalogReady, feedCsv, feedStatus, sendFeed, syncCatalog } from './catalog.js';
+import { buildFeed, catalogReady, feedCsv, feedStatus, sendFeed, siteOrigin, syncCatalog } from './catalog.js';
 const enc = new TextEncoder();
 async function same(a, b) { const [x, y] = await Promise.all([a, b].map(s => crypto.subtle.digest('SHA-256', enc.encode(s)))); return crypto.subtle.timingSafeEqual(x, y) }
 const int = (v, what) => { const n = Number(v); if (!Number.isSafeInteger(n) || n < 1) throw new Bad(`${what} must be a whole number above 0.`); return n };
@@ -68,8 +68,8 @@ async function route(req, env, ctx) {
       const cell = v => { const s = String(v ?? ''); return `"${(/^[=+\-@\t]/.test(s) && isNaN(s) ? "'" + s : s).replace(/"/g, '""')}"` };
       return new Response(['date,type,dollars,source,order,note', ...results.map(r => [r.at, r.kind, (r.cents / 100).toFixed(2), r.source, r.label, r.note].map(cell).join(','))].join('\n'), { headers: { 'content-type': 'text/csv' } });
     }
-    if (p === '/admin/stripe-feed.csv' && m === 'GET') return new Response(feedCsv((await buildFeed(db, origin)).rows), { headers: { 'content-type': 'text/csv' } });
-    if (p === '/admin/stripe-feed' && m === 'GET') return Response.json(await feedStatus(env, new URL(req.url).searchParams.get('id')));
+    if (p === '/admin/stripe-feed.csv' && m === 'GET') return new Response(feedCsv((await buildFeed(db, siteOrigin(env, origin))).rows), { headers: { 'content-type': 'text/csv' } });
+    if (p === '/admin/stripe-feed' && m === 'GET') return Response.json(await feedStatus(db, env, new URL(req.url).searchParams.get('id')));
     if (m !== 'POST') return new Response('Not found', { status: 404 });
     const b = await req.json().catch(() => { throw new Bad('That was not readable.') });
     if (p === '/admin/job') { const r = await moveJob(db, String(b.id), b); if (b.action !== 'start') ctx.waitUntil(runManager(db)); return Response.json(r) }

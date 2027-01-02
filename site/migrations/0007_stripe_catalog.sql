@@ -5,6 +5,7 @@ ALTER TABLE items ADD COLUMN stripe_price TEXT;
 ALTER TABLE items ADD COLUMN stripe_price_cents INTEGER;
 ALTER TABLE items ADD COLUMN stripe_live INTEGER;        -- 1 if the saved price is a live-mode price, 0 if test mode
 ALTER TABLE items ADD COLUMN stripe_synced_at TEXT;
--- The AI agent catalog feed. feed_sent is 1 once Stripe has been sent a row for the item, so a later delete row is only sent for items it knows.
+-- The AI agent catalog feed. feed_sent: 0 never sent (or removal confirmed), 1 listed, 2 removal sent and waiting for Stripe to confirm feed_import.
 ALTER TABLE items ADD COLUMN feed_sent INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE items ADD COLUMN feed_sent_at TEXT;
+ALTER TABLE items ADD COLUMN feed_import TEXT;

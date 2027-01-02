@@ -26,4 +26,7 @@ Stripe Tax adds sales tax on Stripe's checkout page when `STRIPE_TAX` is `"on"` 
 - **Share with AI shopping agents** (`POST /admin/stripe-feed`) sends Stripe's catalog feed in upsert mode, never replace. Items are discovery only (`disable_checkout=true`): agents send buyers to this site's checkout. `GET /admin/stripe-feed.csv` shows the file; `GET /admin/stripe-feed?id=pcimprt_...` shows Stripe's progress.
 - It uses `STRIPE_KEY`, or `STRIPE_CATALOG_KEY` if that is set. The key needs write access to Products, Prices and Product Catalog Imports. If it lacks one, the back office says which.
 - Before agents can see the feed, the Stripe account owner turns it on in the Dashboard: **Agentic commerce > Feeds > Start setup**.
+- Products and the feed always use `SITE_ORIGIN` (in `wrangler.jsonc`) for links and photos, whatever host the back office was opened on.
+- A long list stops before Cloudflare's limit on outside calls and says `"more": true`. Press the button again to finish.
+- **Go-live order matters:** apply migration 0007 first (`npx wrangler d1 migrations apply impulsive-store --remote`), then `npx wrangler deploy`. Deploying first breaks checkout until the migration runs.
 - Tests: `node --test test/catalog.test.js` needs nothing installed. It runs the real migrations in Node's SQLite and a pretend Stripe.
